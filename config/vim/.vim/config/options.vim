@@ -3,6 +3,8 @@
 set background=dark
 set autoread       " Reload files cahnged outside Vim 
 
+set mouse=a        " set mouse on in all mode
+
 syntax on
 
 " --- UX & Visuals ---
