@@ -31,6 +31,10 @@ sudo apt install bash ca-certificates curl git zsh vim-gtk3 tmux fd-find ripgrep
 Vundle 保留全部现有插件声明；fzf 使用对应仓库的 `install --bin` 安装，
 Zsh 和 Vim 共用 `~/.local/bin/fzf`。新机器第一次安装需要能访问 GitHub 及其 release 下载。
 
+语言服务器不随 `install.sh` 安装，由 vim-lsp-settings 管理：打开对应类型的文件后执行
+`:LspInstallServer <名称>`，装到 `~/.local/share/vim-lsp-settings/servers/`。
+Python 用 `pylsp-all`（基于 pylsp，带 jedi 补全、pyflakes/pycodestyle 诊断、rope 重命名）。
+
 ## 从哪里修改
 
 | 内容 | 文件 |

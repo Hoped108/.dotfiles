@@ -7,12 +7,19 @@ if executable('clangd')
             \ 'cmd': {server_info->['clangd', 
               \ '--background-index', 
               \ '--clang-tidy', 
-              \ '--header-insertion=iwyu',
+              \ '--header-insertion=never',
               \ '-j=4']},
             \ 'whitelist': ['c', 'cpp', 'objc', 'objcpp'],
             \ })
     augroup END
 endif
+
+" --- Python LSP ---
+" Python 不在这里注册：vim-lsp-settings 会按 settings/pylsp.vim 和
+" settings/pylsp-all.vim 自动注册，只启动 PATH 上找到的那一个。
+" 如果没有反应，打开一个 .py 文件后执行 :LspInstallServer pylsp-all，
+" 它会装到 ~/.local/share/vim-lsp-settings/servers/pylsp-all/。
+" 不要再手动注册第二个 python 服务，否则同一个 buffer 会跑两份诊断和补全。
 
 " --- Diagnostics & UI Display ---
 " 目标像 VSCode：有问题的行留标记，但不把消息铺在代码里；
@@ -40,7 +47,7 @@ inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
 inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
 inoremap <expr> <cr>    pumvisible() ? asyncomplete#close_popup() : "\<cr>"
 
-" --- LSP Key Mappings (C / C++ Buffers) ---
+" --- LSP Key Mappings (所有启用 LSP 的 buffer，含 C/C++ 与 Python) ---
 function! s:on_lsp_buffer_enabled() abort
     setlocal omnifunc=lsp#complete
     nmap <buffer> gd <plug>(lsp-definition)
